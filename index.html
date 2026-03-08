@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英単語学習アプリ</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- ホーム画面 (フォルダ一覧ビュー) -->
+        <div id="folder-view">
+            <div class="header">
+                <h1>学習フォルダ一覧</h1>
+            </div>
+            
+            <div class="add-folder-section">
+                <input type="text" id="new-folder-name" placeholder="新しいフォルダ名" class="input-field">
+                <button id="add-folder-btn" class="btn btn-small btn-primary"><i class="fas fa-folder-plus"></i> 追加</button>
+            </div>
+
+            <div id="folder-list" class="folder-list">
+                <!-- フォルダカードがJavascriptで挿入されます -->
+            </div>
+        </div>
+
+        <!-- 学習画面 (クイズビュー) -->
+        <div id="quiz-view" style="display: none;">
+            <div class="header">
+                <h1 id="quiz-title">英単語学習</h1>
+                <button id="back-to-folders-btn" class="icon-btn" title="フォルダ一覧に戻る"><i class="fas fa-arrow-left"></i></button>
+            </div>
+            
+            <div class="card" id="flashcard">
+                <div class="meaning" id="japanese-meaning">意味</div>
+                <div class="word" id="english-word" style="display: none;">Word</div>
+            </div>
+            
+            <div id="quiz-actions" class="quiz-actions">
+                <!-- 答えを見る前は1つのボタン -->
+                <button id="show-answer-btn" class="btn btn-primary btn-full">答えを見る</button>
+                
+                <!-- 答えを見た後は2つのボタン -->
+                <div id="judgment-btns" class="judgment-btns" style="display: none;">
+                    <button id="btn-incorrect" class="btn btn-danger btn-half"><i class="fas fa-times"></i><br>分からなかった</button>
+                    <button id="btn-correct" class="btn btn-success btn-half"><i class="fas fa-check"></i><br>分かった</button>
+                </div>
+            </div>
+            
+            <p class="progress" id="progress-text">1 / 5</p>
+        </div>
+
+        <!-- 結果画面 (リザルトビュー) -->
+        <div id="result-view" style="display: none;">
+            <div class="header">
+                <h1>学習結果</h1>
+            </div>
+            
+            <div class="result-summary">
+                <div class="result-circle">
+                    <span id="result-score">80</span><span class="result-percent">%</span>
+                </div>
+                <p id="result-message">お疲れ様でした！</p>
+            </div>
+            
+            <div class="incorrect-words-section">
+                <h3>復習リスト (分からなかった単語)</h3>
+                <ul id="incorrect-word-list" class="word-list result-word-list">
+                    <!-- 間違えた単語リストが挿入されます -->
+                </ul>
+            </div>
+            
+            <div class="result-actions">
+                <button id="retry-incorrect-btn" class="btn btn-warning btn-full mb-10"><i class="fas fa-redo"></i> 間違えた単語だけ復習</button>
+                <button id="retry-all-btn" class="btn btn-primary btn-full mb-10"><i class="fas fa-sync"></i> 最初からもう一度</button>
+                <button id="finish-quiz-btn" class="btn btn-outline btn-full">フォルダ一覧へ戻る</button>
+            </div>
+        </div>
+
+        <!-- 設定画面 (単語リストビュー) -->
+        <div id="settings-view" style="display: none;">
+            <div class="header">
+                <h1 id="settings-title">単語の設定</h1>
+                <button id="close-settings-btn" class="icon-btn" title="戻る"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="add-word-section">
+                <input type="text" id="new-ja" placeholder="日本語 (例: りんご)" class="input-field">
+                <input type="text" id="new-en" placeholder="英語 (例: Apple)" class="input-field">
+                <button id="add-word-btn" class="btn btn-small btn-primary"><i class="fas fa-plus"></i> 単語を追加</button>
+            </div>
+
+            <ul id="word-list" class="word-list">
+                <!-- 単語リストがここにJavascriptで挿入されます -->
+            </ul>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
